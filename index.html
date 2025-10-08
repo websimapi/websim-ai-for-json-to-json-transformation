@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI for JSON to JSON Transformation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Using AI for JSON Input → JSON Output</h1>
+        <p>This guide explains how to instruct the AI to process an input and respond with a structured JSON object. This is incredibly useful for tasks like data extraction, sentiment analysis, or reformatting information.</p>
+
+        <h2>The Core Concept</h2>
+        <p>The key is to provide a clear set of instructions to the AI in two parts:</p>
+        <ol>
+            <li><strong>System Prompt:</strong> Define the AI's role, the desired output format (including the JSON schema), and the rule that it should *only* respond with JSON.</li>
+            <li><strong>User Prompt:</strong> Provide the actual data or text you want the AI to process.</li>
+            <li><strong>API Call Parameter:</strong> In the `websim.chat.completions.create` call, you must include the `json: true` parameter to ensure the output is a valid JSON string.</li>
+        </ol>
+
+        <h2>Code Example</h2>
+        <p>Here is a complete JavaScript example. You can copy it to your clipboard to use in your own projects.</p>
+        <div class="code-container">
+            <pre id="code-snippet"><code>
+async function getJsonFromAI(systemPrompt, userPrompt) {
+  try {
+    const completion = await websim.chat.completions.create({
+      messages: [
+        {
+          role: "system",
+          content: systemPrompt,
+        },
+        {
+          role: "user",
+          content: userPrompt,
+        },
+      ],
+      json: true, // This is crucial for JSON output
+    });
+
+    // The response content will be a JSON string, so we parse it
+    const result = JSON.parse(completion.content);
+    return result;
+
+  } catch (error) {
+    console.error("Error fetching AI completion:", error);
+    return { error: "Failed to get a valid JSON response from the AI." };
+  }
+}
+
+// --- Example Usage ---
+
+// 1. Define the system prompt with the JSON schema
+const systemInstruction = `You are a helpful assistant that analyzes text and returns a JSON object.
+Respond ONLY with the JSON object and no other text.
+The JSON object must follow this schema:
+{
+  "sentiment": "positive" | "negative" | "neutral",
+  "keywords": string[],
+  "originalWordCount": number
+}`;
+
+// 2. Define the user's input text
+const userText = "I had a wonderful time at the park today. The weather was beautiful and the birds were singing.";
+
+// 3. Call the function and log the result
+getJsonFromAI(systemInstruction, userText).then(jsonData => {
+  console.log("AI JSON Output:", jsonData);
+});
+            </code></pre>
+            <button id="copy-button">Copy to Clipboard</button>
+        </div>
+
+        <h2>Interactive Demo</h2>
+        <p>Try it yourself! Modify the prompts below and see what the AI generates.</p>
+        <div class="demo-grid">
+            <div class="prompt-section">
+                <label for="system-prompt">System Prompt (Your Instructions & Schema)</label>
+                <textarea id="system-prompt" rows="10">You are an assistant that extracts contact information from text.
+Respond ONLY with a JSON object following this schema:
+{
+  "name": string | null,
+  "email": string | null,
+  "phone": string | null
+}</textarea>
+            </div>
+            <div class="prompt-section">
+                <label for="user-prompt">User Prompt (The Input Data)</label>
+                <textarea id="user-prompt" rows="10">Please get in touch with Jane Doe. Her email is jane.doe@example.com and you can call her at (555) 123-4567.</textarea>
+            </div>
+        </div>
+        <button id="run-ai-button">Run AI</button>
+        <div class="output-section">
+            <label>AI JSON Output</label>
+            <div id="loader" class="loader hidden"></div>
+            <pre id="output-area"><code>Click "Run AI" to see the result.</code></pre>
+        </div>
+    </div>
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+

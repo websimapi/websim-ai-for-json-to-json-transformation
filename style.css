@@ -1,0 +1,168 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #1a1a1d;
+    color: #c5c6c7;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background-color: #2a2a2e;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+h1, h2 {
+    font-family: 'Roboto', sans-serif;
+    color: #66fcf1;
+    border-bottom: 2px solid #45a29e;
+    padding-bottom: 10px;
+}
+
+p, li, label {
+    color: #c5c6c7;
+}
+
+ol {
+    padding-left: 20px;
+}
+
+.code-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+pre {
+    background-color: #1c1c1c;
+    color: #f2f2f2;
+    padding: 20px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    border: 1px solid #444;
+}
+
+code {
+    font-family: 'Roboto Mono', monospace;
+}
+
+#copy-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #45a29e;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#copy-button:hover {
+    background-color: #66fcf1;
+    color: #1a1a1d;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.prompt-section {
+    display: flex;
+    flex-direction: column;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #1c1c1c;
+    color: #f2f2f2;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: 'Roboto Mono', monospace;
+    resize: vertical;
+    min-height: 150px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #66fcf1;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+#run-ai-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    background-color: #66fcf1;
+    color: #1a1a1d;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 20px;
+}
+
+#run-ai-button:hover {
+    background-color: #45a29e;
+    color: #fff;
+}
+
+#run-ai-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+.output-section {
+    position: relative;
+}
+
+.output-section pre {
+    min-height: 100px;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 4px solid #45a29e;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -15px;
+    margin-left: -15px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+    .demo-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
